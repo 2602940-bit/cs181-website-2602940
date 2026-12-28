@@ -57,3 +57,30 @@ if (toTop) {
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
 
+// ----- Greet returning visitors with a cookie -----
+const greetForm = document.getElementById('greetForm');
+if (greetForm) {
+  const greeting = document.getElementById('greeting');
+  const readCookie = (key) => {
+    const hit = document.cookie.split('; ').find((row) => row.startsWith(`${key}=`));
+    return hit ? decodeURIComponent(hit.split('=')[1]) : '';
+  };
+  const showGreeting = (name) => {
+    greeting.textContent = name === ''
+      ? 'Tell us your name and we will greet you next time.'
+      : `Welcome back, ${name}!`;
+  };
+  showGreeting(readCookie('pkrVisitor'));
+  greetForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const name = greetForm.elements.visitorName.value.trim();
+    if (name === '') {
+      greeting.textContent = 'Please type your name first.';
+      return;
+    }
+    document.cookie = `pkrVisitor=${encodeURIComponent(name)}; max-age=${60 * 60 * 24 * 30}; path=/; SameSite=Lax`;
+    showGreeting(name);
+    greetForm.reset();
+  });
+}
+
