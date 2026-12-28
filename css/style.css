@@ -1,0 +1,30 @@
+/* Variables */
+:root {
+  --page: #f4f1ea;
+  --panel: #ffffff;
+  --ink: #17233a;
+  --soft: #5d6a80;
+  --navy: #12284c;
+  --gold: #c9971c;
+  --gold-light: #f3c969;
+  --line: #ddd6c6;
+  --lift: 0 3px 10px rgba(18, 40, 76, 0.12);
+  --danger: #b3261e;
+  --ok: #0b7a5b;
+  --on-accent: #ffffff;
+}
+body.dark {
+  --page: #0e1626;
+  --panel: #17233a;
+  --ink: #eef1f7;
+  --soft: #a5b1c7;
+  --navy: #f3c969;
+  --gold: #f3c969;
+  --gold-light: #12284c;
+  --line: #2c3c5c;
+  --lift: 0 3px 10px rgba(0, 0, 0, 0.5);
+  --danger: #ff8a80;
+  --ok: #6fd6b0;
+  --on-accent: #12284c;
+}
+
