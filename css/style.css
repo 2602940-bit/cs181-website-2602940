@@ -45,3 +45,9 @@ img { max-width: 100%; height: auto; }
 .wrap > p:first-of-type::first-letter { font-weight: 800; color: var(--gold); }
 .hint::before { content: "Tip: "; font-weight: 800; }
 
+/* Links */
+a:link { color: var(--navy); }
+a:visited { color: var(--soft); }
+a:hover { color: var(--gold); }
+a:active { color: var(--ink); }
+
