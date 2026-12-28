@@ -84,3 +84,14 @@ a:active { color: var(--ink); }
 }
 .ghost-btn:hover { background: var(--navy); color: var(--page); }
 
+/* Banner */
+.banner {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+.banner img { margin: 0 auto; border-radius: 24px; }
+
