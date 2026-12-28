@@ -162,3 +162,22 @@ a:active { color: var(--ink); }
 .conv-row { display: grid; gap: 0.8rem; }
 .conv-result { font-size: 1.15rem; font-weight: 800; color: var(--navy); margin-bottom: 0; }
 
+/* Forms */
+.form { max-width: 560px; }
+.field { display: flex; flex-direction: column; margin-bottom: 1rem; }
+label { font-weight: 600; margin-bottom: 0.25rem; }
+input, select, textarea {
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+}
+input[type="number"] { border-left: 5px solid var(--gold); }
+input:focus, select:focus, textarea:focus { outline: 3px solid var(--gold); border-color: var(--gold); }
+.bad { border-color: var(--danger); }
+.status { font-weight: 600; }
+.status.error { color: var(--danger); }
+.status.ok { color: var(--ok); }
+
