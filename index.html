@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | PKR &amp; Global Currency Rate Directory</title>
+  <meta name="description" content="A student directory of Pakistani rupee exchange rates against major world currencies.">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><img src="images/logo.svg" alt="Coin logo with the letters Rs" width="36" height="36"><span>PKR Rate Directory</span></a>
+    <button id="navToggle" class="ghost-btn nav-toggle" type="button" aria-label="Open or close the menu" aria-expanded="false">Menu</button>
+    <nav id="siteNav" class="site-nav" aria-label="Primary">
+      <ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="rates.html">Rates</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+    </nav>
+    <button id="themeToggle" class="ghost-btn" type="button" aria-label="Switch colour theme">Dark</button>
+  </header>
+  <main>
+    <section class="banner" id="top">
+      <div class="banner-copy">
+        <h1>Find the Pakistani rupee rate for any major currency</h1>
+        <p>A simple directory of how many rupees one unit of foreign money is worth, grouped by region, with a quick converter.</p>
+        <p><a class="pill" href="rates.html">Browse all rates</a> <a class="pill pill-line" href="#how-to-read">How to read a rate</a></p>
+      </div>
+      <img src="images/banner.svg" alt="Stack of coins beside a rising line chart" width="420" height="300">
+    </section>
+
+    <section class="wrap" id="welcome">
+      <h2>Welcome</h2>
+      <p id="greeting">Tell us your name and we will greet you next time.</p>
+      <form id="greetForm" class="inline-form" novalidate>
+        <label for="visitorName">Your first name</label>
+        <input type="text" id="visitorName" name="visitorName" maxlength="30" autocomplete="given-name">
+        <button class="pill" type="submit">Remember me</button>
+      </form>
+    </section>
+
+    <section class="wrap" id="snapshot">
+      <h2>Quick reference</h2>
+      <p>These are the currencies Pakistanis ask about most, because of trade, travel, study abroad and remittances.</p>
+      <div class="scroll-x">
+        <table class="rate-table">
+          <caption>Indicative PKR value of one unit (sample data)</caption>
+          <thead>
+            <tr><th scope="col">Currency</th><th scope="col">Code</th><th scope="col">Why it matters</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>US Dollar</td><td>USD</td><td>Global trade and imports</td></tr>
+            <tr><td>Saudi Riyal</td><td>SAR</td><td>Remittances and Hajj or Umrah</td></tr>
+            <tr><td>UAE Dirham</td><td>AED</td><td>Remittances and travel</td></tr>
+            <tr><td>British Pound</td><td>GBP</td><td>Study and family abroad</td></tr>
+            <tr><td>Euro</td><td>EUR</td><td>European trade and travel</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap" id="how-to-read">
+      <h2>How to read a rate</h2>
+      <ol class="steps">
+        <li>Pick the foreign currency, for example the US dollar.</li>
+        <li>Read the number shown in rupees for one unit.</li>
+        <li>Multiply by your amount to find the cost in rupees.</li>
+        <li>Compare with the State Bank of Pakistan or your exchange company before you trade.</li>
+      </ol>
+      <ul class="ticks">
+        <li>Buying rates are usually higher than selling rates.</li>
+        <li>Rates move during the day and between exchange companies.</li>
+      </ul>
+      <p>For official daily rates, visit the <a href="https://www.sbp.org.pk/" target="_blank" rel="noopener">State Bank of Pakistan</a>.</p>
+      <p><a href="#top">Back to top of page</a></p>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>&copy; <span id="year">2026</span> PKR &amp; Global Currency Rate Directory. A CS-181 student project.</p>
+    <p>Pakistan time: <span id="pktClock">--:--:--</span></p>
+    <p class="disclaimer">Rates shown are indicative sample values for learning, not live market rates.</p>
+  </footer>
+  <button id="toTop" class="to-top" type="button" hidden>Top</button>
+</body>
+</html>
