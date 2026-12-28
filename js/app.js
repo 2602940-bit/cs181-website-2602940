@@ -84,3 +84,112 @@ if (greetForm) {
   });
 }
 
+// ----- Rates page: load JSON, build cards, filter, search, convert -----
+const grid = document.getElementById('rateGrid');
+if (grid) {
+  const searchBox = document.getElementById('search');
+  const regionBox = document.getElementById('regions');
+  const countEl = document.getElementById('count');
+  const amountEl = document.getElementById('amount');
+  const currencyEl = document.getElementById('currency');
+  const directionEl = document.getElementById('direction');
+  const resultEl = document.getElementById('convResult');
+  let currencies = [];
+  let region = 'All';
+
+  const formatNumber = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+
+  const makeCard = (c) => {
+    const card = document.createElement('article');
+    card.className = 'rate-card';
+    const img = document.createElement('img');
+    img.src = c.image;
+    img.alt = c.alt;
+    img.width = 56;
+    img.height = 56;
+    const title = document.createElement('h3');
+    title.textContent = `${c.name} (${c.code})`;
+    const tag = document.createElement('span');
+    tag.className = 'region';
+    tag.textContent = c.region;
+    const value = document.createElement('p');
+    value.className = 'value';
+    value.textContent = `1 ${c.code} = Rs ${formatNumber(c.pkrPerUnit)}`;
+    card.append(img, title, tag, value);
+    return card;
+  };
+
+  const showCards = () => {
+    const term = searchBox.value.trim().toLowerCase();
+    const list = currencies
+      .filter((c) => region === 'All' || c.region === region)
+      .filter((c) => `${c.name} ${c.code}`.toLowerCase().includes(term));
+    grid.replaceChildren(...list.map(makeCard));
+    const average = list.length === 0
+      ? 0
+      : list.reduce((sum, c) => sum + c.pkrPerUnit, 0) / list.length;
+    countEl.textContent = list.length === 0
+      ? 'No currency matches your search.'
+      : `Showing ${list.length} currencies. Average value: Rs ${formatNumber(average)}.`;
+  };
+
+  const makeRegionButtons = () => {
+    const regions = ['All', ...new Set(currencies.map((c) => c.region))];
+    const buttons = regions.map((name) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = name;
+      btn.className = name === region ? 'on' : '';
+      btn.addEventListener('click', () => {
+        region = name;
+        regionBox.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === btn));
+        showCards();
+      });
+      return btn;
+    });
+    regionBox.replaceChildren(...buttons);
+  };
+
+  const fillCurrencyList = () => {
+    const options = currencies.map((c) => {
+      const opt = document.createElement('option');
+      opt.value = c.code;
+      opt.textContent = `${c.code} - ${c.name}`;
+      return opt;
+    });
+    currencyEl.replaceChildren(...options);
+  };
+
+  const convert = () => {
+    const amount = Number(amountEl.value);
+    const chosen = currencies.find((c) => c.code === currencyEl.value);
+    if (!chosen || amountEl.value === '' || Number.isNaN(amount) || amount < 0) {
+      resultEl.textContent = 'Enter a valid amount to convert.';
+      return;
+    }
+    resultEl.textContent = directionEl.value === 'toPkr'
+      ? `${formatNumber(amount)} ${chosen.code} = Rs ${formatNumber(amount * chosen.pkrPerUnit)}`
+      : `Rs ${formatNumber(amount)} = ${formatNumber(amount / chosen.pkrPerUnit)} ${chosen.code}`;
+  };
+
+  const start = async () => {
+    try {
+      const response = await fetch('data/items.json');
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      currencies = await response.json();
+      makeRegionButtons();
+      fillCurrencyList();
+      showCards();
+      convert();
+    } catch (err) {
+      countEl.textContent = 'Sorry, the rates could not be loaded. Please try again later.';
+      console.error(err);
+    }
+  };
+
+  searchBox.addEventListener('input', showCards);
+  [amountEl, currencyEl, directionEl].forEach((el) => el.addEventListener('input', convert));
+  document.getElementById('converter').addEventListener('submit', (event) => event.preventDefault());
+  start();
+}
+
