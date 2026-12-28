@@ -113,3 +113,8 @@ a:active { color: var(--ink); }
 .pill:hover { background: var(--gold); border-color: var(--gold); color: var(--on-accent); }
 .pill-line, .pill-line:link, .pill-line:visited { background: transparent; color: var(--navy); }
 
+/* Lists */
+.steps li { margin-bottom: 0.4rem; }
+.ticks { padding-left: 1.2rem; }
+.ticks li::marker { color: var(--gold); }
+
