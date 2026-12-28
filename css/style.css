@@ -28,3 +28,20 @@ body.dark {
   --on-accent: #12284c;
 }
 
+/* Base */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--page);
+}
+h1, h2, h3 { color: var(--navy); line-height: 1.2; }
+img { max-width: 100%; height: auto; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem; }
+.wrap > p:first-of-type::first-letter { font-weight: 800; color: var(--gold); }
+.hint::before { content: "Tip: "; font-weight: 800; }
+
