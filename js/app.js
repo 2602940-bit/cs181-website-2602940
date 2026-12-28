@@ -36,3 +36,24 @@ if (themeToggle) {
   });
 }
 
+// ----- Browser features: year, Pakistan clock, back to top -----
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+const clockEl = document.getElementById('pktClock');
+const tick = () => {
+  if (clockEl) {
+    clockEl.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Karachi' });
+  }
+};
+tick();
+setInterval(tick, 1000);
+
+const toTop = document.getElementById('toTop');
+if (toTop) {
+  window.addEventListener('scroll', () => {
+    toTop.hidden = window.scrollY < 300;
+  });
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
