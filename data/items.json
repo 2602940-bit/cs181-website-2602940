@@ -1,0 +1,98 @@
+[
+  {
+    "code": "USD",
+    "name": "US Dollar",
+    "region": "Americas",
+    "pkrPerUnit": 278.4,
+    "image": "images/usd.svg",
+    "alt": "US Dollar badge showing the code USD"
+  },
+  {
+    "code": "CAD",
+    "name": "Canadian Dollar",
+    "region": "Americas",
+    "pkrPerUnit": 204.5,
+    "image": "images/cad.svg",
+    "alt": "Canadian Dollar badge showing the code CAD"
+  },
+  {
+    "code": "EUR",
+    "name": "Euro",
+    "region": "Europe",
+    "pkrPerUnit": 325.0,
+    "image": "images/eur.svg",
+    "alt": "Euro badge showing the code EUR"
+  },
+  {
+    "code": "GBP",
+    "name": "British Pound",
+    "region": "Europe",
+    "pkrPerUnit": 372.0,
+    "image": "images/gbp.svg",
+    "alt": "British Pound badge showing the code GBP"
+  },
+  {
+    "code": "CHF",
+    "name": "Swiss Franc",
+    "region": "Europe",
+    "pkrPerUnit": 350.0,
+    "image": "images/chf.svg",
+    "alt": "Swiss Franc badge showing the code CHF"
+  },
+  {
+    "code": "SAR",
+    "name": "Saudi Riyal",
+    "region": "Middle East",
+    "pkrPerUnit": 74.16,
+    "image": "images/sar.svg",
+    "alt": "Saudi Riyal badge showing the code SAR"
+  },
+  {
+    "code": "AED",
+    "name": "UAE Dirham",
+    "region": "Middle East",
+    "pkrPerUnit": 75.81,
+    "image": "images/aed.svg",
+    "alt": "UAE Dirham badge showing the code AED"
+  },
+  {
+    "code": "QAR",
+    "name": "Qatari Riyal",
+    "region": "Middle East",
+    "pkrPerUnit": 76.5,
+    "image": "images/qar.svg",
+    "alt": "Qatari Riyal badge showing the code QAR"
+  },
+  {
+    "code": "KWD",
+    "name": "Kuwaiti Dinar",
+    "region": "Middle East",
+    "pkrPerUnit": 906.0,
+    "image": "images/kwd.svg",
+    "alt": "Kuwaiti Dinar badge showing the code KWD"
+  },
+  {
+    "code": "JPY",
+    "name": "Japanese Yen",
+    "region": "Asia-Pacific",
+    "pkrPerUnit": 1.8,
+    "image": "images/jpy.svg",
+    "alt": "Japanese Yen badge showing the code JPY"
+  },
+  {
+    "code": "CNY",
+    "name": "Chinese Yuan",
+    "region": "Asia-Pacific",
+    "pkrPerUnit": 39.0,
+    "image": "images/cny.svg",
+    "alt": "Chinese Yuan badge showing the code CNY"
+  },
+  {
+    "code": "AUD",
+    "name": "Australian Dollar",
+    "region": "Asia-Pacific",
+    "pkrPerUnit": 190.0,
+    "image": "images/aud.svg",
+    "alt": "Australian Dollar badge showing the code AUD"
+  }
+]
