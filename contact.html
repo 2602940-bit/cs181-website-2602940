@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | PKR &amp; Global Currency Rate Directory</title>
+  <meta name="description" content="A student directory of Pakistani rupee exchange rates against major world currencies.">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><img src="images/logo.svg" alt="Coin logo with the letters Rs" width="36" height="36"><span>PKR Rate Directory</span></a>
+    <button id="navToggle" class="ghost-btn nav-toggle" type="button" aria-label="Open or close the menu" aria-expanded="false">Menu</button>
+    <nav id="siteNav" class="site-nav" aria-label="Primary">
+      <ul><li><a href="index.html">Home</a></li><li><a href="rates.html">Rates</a></li><li><a href="about.html">About</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul>
+    </nav>
+    <button id="themeToggle" class="ghost-btn" type="button" aria-label="Switch colour theme">Dark</button>
+  </header>
+  <main>
+    <section class="wrap">
+      <h1>Contact</h1>
+      <p>Spotted a wrong rate or want a currency added? Send a message.</p>
+      <form id="contactForm" class="form" novalidate>
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="mail">Email address</label>
+          <input type="email" id="mail" name="mail" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="reason">Reason for writing</label>
+          <select id="reason" name="reason" required>
+            <option value="">-- Select a reason --</option>
+            <option value="correction">Report a wrong rate</option>
+            <option value="request">Request a new currency</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="note">Your message</label>
+          <textarea id="note" name="note" rows="5" required></textarea>
+        </div>
+        <button class="pill" type="submit">Send message</button>
+        <p id="formStatus" class="status" role="alert"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>&copy; <span id="year">2026</span> PKR &amp; Global Currency Rate Directory. A CS-181 student project.</p>
+    <p>Pakistan time: <span id="pktClock">--:--:--</span></p>
+    <p class="disclaimer">Rates shown are indicative sample values for learning, not live market rates.</p>
+  </footer>
+  <button id="toTop" class="to-top" type="button" hidden>Top</button>
+</body>
+</html>
