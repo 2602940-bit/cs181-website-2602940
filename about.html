@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | PKR &amp; Global Currency Rate Directory</title>
+  <meta name="description" content="A student directory of Pakistani rupee exchange rates against major world currencies.">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><img src="images/logo.svg" alt="Coin logo with the letters Rs" width="36" height="36"><span>PKR Rate Directory</span></a>
+    <button id="navToggle" class="ghost-btn nav-toggle" type="button" aria-label="Open or close the menu" aria-expanded="false">Menu</button>
+    <nav id="siteNav" class="site-nav" aria-label="Primary">
+      <ul><li><a href="index.html">Home</a></li><li><a href="rates.html">Rates</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+    </nav>
+    <button id="themeToggle" class="ghost-btn" type="button" aria-label="Switch colour theme">Dark</button>
+  </header>
+  <main>
+    <section class="wrap">
+      <h1>About this directory</h1>
+      <p>This website is a student project that lists Pakistani rupee (PKR) exchange rates against popular world currencies. It is meant to make the idea of an exchange rate easy to understand.</p>
+      <p>The numbers are stored in a small data file and shown as cards, so the page can be updated without rewriting the HTML.</p>
+    </section>
+
+    <section class="wrap">
+      <h2>What you can do here</h2>
+      <div class="tiles">
+        <article class="tile"><h3>Browse</h3><p>See each currency as a card with its region and rate.</p></article>
+        <article class="tile"><h3>Filter</h3><p>Show only one region, or search by name or code.</p></article>
+        <article class="tile"><h3>Convert</h3><p>Turn rupees into a foreign currency, or the other way round.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>Important note</h2>
+      <p>The rates are sample values chosen for the project and are not updated live. Never use them for a real money transaction.</p>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>&copy; <span id="year">2026</span> PKR &amp; Global Currency Rate Directory. A CS-181 student project.</p>
+    <p>Pakistan time: <span id="pktClock">--:--:--</span></p>
+    <p class="disclaimer">Rates shown are indicative sample values for learning, not live market rates.</p>
+  </footer>
+  <button id="toTop" class="to-top" type="button" hidden>Top</button>
+</body>
+</html>
