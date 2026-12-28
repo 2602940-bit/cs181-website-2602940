@@ -207,3 +207,11 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--gold); bord
 .inline-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 .inline-form label { margin: 0; }
 
+/* Tablet breakpoint */
+@media (min-width: 600px) {
+  .tiles, .grid { grid-template-columns: repeat(2, 1fr); }
+  .conv-row { grid-template-columns: 1fr 1fr 1fr; }
+  .tools { grid-template-columns: auto 1fr; align-items: center; }
+  .chips { grid-column: 1 / -1; }
+}
+
