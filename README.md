@@ -2,7 +2,7 @@
 
 **Name:** Ahmad Mansoor
 **Roll number:** 2602940
-**Section:** YOUR SECTION
+**Section:** A
 
 ## Topic
 A directory of Pakistani rupee (PKR) exchange rates against 12 major world currencies, grouped by region.
@@ -27,7 +27,6 @@ https://2602940-bit.github.io/cs181-website-2602940/
 | Greeting for returning visitors saved in a cookie (Week 13 bonus) | Week 13 |
 | Footer year, live Pakistan clock and Back to top button (BOM) | Week 13 |
 
-(Check the week numbers against your lecture slides.)
 
 ## Important note
 The exchange rates in `data/items.json` are indicative sample values for a student project. They are not live market rates. For official rates see the State Bank of Pakistan website.
@@ -44,9 +43,7 @@ Mobile (rates page):
 
 ![Mobile screenshot](images/screenshot-mobile.png)
 
-Add your own validator.w3.org result as `images/validator.png`.
-
 ## Credits
 - All images are original SVG drawings made for this project.
 - Font: Inter from Google Fonts.
-- Code structure, JavaScript and CSS written with help from an AI tool (Claude) and then reviewed and understood by the author.
+- Code structure, JavaScript and CSS written by student and also with help from an AI tool (Claude) and then reviewed and understood by the student.
