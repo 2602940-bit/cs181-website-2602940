@@ -215,3 +215,13 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--gold); bord
   .chips { grid-column: 1 / -1; }
 }
 
+/* Desktop breakpoint */
+@media (min-width: 900px) {
+  .nav-toggle { display: none; }
+  .site-nav { display: block; width: auto; order: 0; }
+  .site-nav ul { flex-direction: row; }
+  .tiles { grid-template-columns: repeat(3, 1fr); }
+  .grid { grid-template-columns: repeat(4, 1fr); }
+  .banner { grid-template-columns: 1.2fr 1fr; }
+  .banner h1 { font-size: 2.6rem; }
+}
