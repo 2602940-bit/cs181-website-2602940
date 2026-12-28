@@ -193,3 +193,35 @@ if (grid) {
   start();
 }
 
+// ----- Contact form validation -----
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  const statusEl = document.getElementById('formStatus');
+  const mailRule = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const f = contactForm.elements;
+    const problems = [];
+    contactForm.querySelectorAll('.bad').forEach((el) => el.classList.remove('bad'));
+    const mark = (field, text) => {
+      problems.push(text);
+      f[field].classList.add('bad');
+    };
+
+    if (f.fullName.value.trim() === '') mark('fullName', 'Please enter your name.');
+    if (f.mail.value.trim() === '') mark('mail', 'Please enter your email.');
+    else if (!mailRule.test(f.mail.value.trim())) mark('mail', 'That email address does not look valid.');
+    if (f.reason.value === '') mark('reason', 'Please choose a reason.');
+    if (f.note.value.trim().length < 10) mark('note', 'Write at least 10 characters in your message.');
+
+    if (problems.length > 0) {
+      statusEl.className = 'status error';
+      statusEl.textContent = problems.join(' ');
+      return;
+    }
+    statusEl.className = 'status ok';
+    statusEl.textContent = `Thanks, ${f.fullName.value.trim()}. Your message was received.`;
+    contactForm.reset();
+  });
+}
