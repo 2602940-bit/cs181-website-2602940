@@ -126,3 +126,19 @@ a:active { color: var(--ink); }
 .rate-table thead th { background: var(--navy); color: var(--page); }
 .rate-table tbody tr:nth-child(odd) { background: var(--page); }
 
+/* Tiles and rate cards */
+.tiles, .grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.tile, .rate-card {
+  margin: 0;
+  padding: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--gold);
+  border-radius: 12px;
+  box-shadow: var(--lift);
+}
+.rate-card > img { width: 56px; height: 56px; }
+.rate-card > h3 { margin: 0.4rem 0 0.2rem; }
+.rate-card .region { display: inline-block; padding: 0.05rem 0.7rem; border-radius: 999px; background: var(--navy); color: var(--page); font-size: 0.8rem; }
+.rate-card .value { font-size: 1.3rem; font-weight: 800; color: var(--navy); margin: 0.5rem 0 0; }
+
